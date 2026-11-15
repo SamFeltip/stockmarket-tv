@@ -23,7 +23,7 @@ export type Board = {
     reveal?: PublicReveal | null;
     trades?: ChartTrade[];
     latestPurchase: { title: string; message: string } | null;
-    game: { code: string; status: "waiting" | "playing" | "closed" | "special_insights" | "finished";
+    game: { id?: string; tradeHistoryStart?: number; code: string; status: "waiting" | "playing" | "closed" | "special_insights" | "finished";
         pack?: Pack; tradingDates?: { from: string; to: string; boundaries?: string[]; dailyCloses?: string[][] };
         tradingSuspensions?: TradingSuspension[];
         rightsIssue?: RightsIssue; tvControlled?: boolean; currentPeriod: number; periodCount: number; turn: number; currentPlayerId?: string };
@@ -37,7 +37,8 @@ export type Board = {
 };
 
 export const tv = {
-    board: makeFunctionReference<"query", { code: string }, Board | null>("tv:board"),
+    board: makeFunctionReference<"query", { code: string; separateSubscriptions?: boolean }, Board | null>("tv:board"),
+    trades: makeFunctionReference<"query", { gameId: string; seatCount: number; start?: number }, ChartTrade[]>("tv:trades"),
     create: makeFunctionReference<"mutation", { code?: string; periodCount: number; token: string; pack?: Pack }, string>("tv:create"),
     setLength: makeFunctionReference<"mutation", { code: string; token: string; periodCount: number }, null>("tv:setLength"),
     setPack: makeFunctionReference<"mutation", { code: string; token: string; pack: Pack }, null>("tv:setPack"),
@@ -46,6 +47,8 @@ export const tv = {
 };
 
 export const rounds = {
+    progress: makeFunctionReference<"query", { gameId: string },
+        { period: number; step: number; summary: boolean } | null>("rounds:progress"),
     moveReveal: makeFunctionReference<"mutation", { code: string; expectedPeriod: number; step: number; summary: boolean }, null>("rounds:moveReveal"),
     beginSuspensions: makeFunctionReference<"mutation", { code: string; expectedPeriod: number }, null>("rounds:beginSuspensions"),
     skipSuspension: makeFunctionReference<"mutation", { code: string; expectedPeriod: number; insightId: string }, null>("rounds:skipSuspension"),

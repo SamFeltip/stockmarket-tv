@@ -9,7 +9,7 @@ import { Component, useCallback, useState } from "react";
 import type { ReactNode } from "react";
 import { useMutation, useQuery, useConvexConnectionState } from "convex/react";
 import { ConvexError } from "convex/values";
-import { tv } from "./api";
+import { rounds, tv } from "./api";
 import type { Board } from "./api";
 import { Dashboard, Feed, JoinCard } from "./Dashboard";
 import { pendingLobbyToken, clearPendingLobby, readRecent, remember } from "./storage";
@@ -105,15 +105,24 @@ export function GameScreen(props: Parameters<typeof DashboardScreen>[0]) {
 }
 
 function LiveBoard({ entry, phoneUrl, onBack }: { entry: Recent; phoneUrl: string; onBack: () => void }) {
-    const board = useQuery(tv.board, { code: entry.code });
+    const live = useQuery(tv.board, { code: entry.code, separateSubscriptions: true });
+    const gameId = live?.game.id;
+    const waiting = live?.game.status === "waiting";
+    const cursor = useQuery(rounds.progress, gameId ? { gameId } : "skip");
+    const trades = useQuery(tv.trades, gameId && !waiting
+        ? { gameId, seatCount: live.players.length, start: live.game.tradeHistoryStart } : "skip");
     const start = useMutation(tv.start);
     const setLength = useMutation(tv.setLength);
     const setPack = useMutation(tv.setPack);
     const next = useMutation(tv.next);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState("");
-    if (board === undefined) return <main className="center"><h1>Loading game…</h1><button onClick={onBack}>← Home</button></main>;
-    if (board === null) return <main className="center"><h1>Game not found</h1><p>Check the lobby code. This game may have been removed.</p><button onClick={onBack}>← Home</button></main>;
+    const loading = gameId && (cursor === undefined || (!waiting && trades === undefined));
+    if (live === undefined || loading) return <main className="center"><h1>Loading game…</h1><button onClick={onBack}>← Home</button></main>;
+    if (live === null) return <main className="center"><h1>Game not found</h1><p>Check the lobby code. This game may have been removed.</p><button onClick={onBack}>← Home</button></main>;
+    const reveal = live.reveal ? { ...live.reveal,
+        revealProgress: cursor?.period === live.game.currentPeriod ? cursor : live.reveal.revealProgress } : null;
+    const board = { ...live, reveal, trades: trades ?? live.trades };
     const token = entry.token;
     function run(action: () => Promise<unknown>) {
         if (busy) return;
