@@ -38,7 +38,8 @@ export type Board = {
 
 export const tv = {
     board: makeFunctionReference<"query", { code: string; separateSubscriptions?: boolean }, Board | null>("tv:board"),
-    trades: makeFunctionReference<"query", { gameId: string; seatCount: number; start?: number }, ChartTrade[]>("tv:trades"),
+    trades: makeFunctionReference<"query", { gameId: string; seatCount: number; start?: number;
+        range?: { from: number; before: number } }, ChartTrade[]>("tv:trades"),
     create: makeFunctionReference<"mutation", { code?: string; periodCount: number; token: string; pack?: Pack }, string>("tv:create"),
     setLength: makeFunctionReference<"mutation", { code: string; token: string; periodCount: number }, null>("tv:setLength"),
     setPack: makeFunctionReference<"mutation", { code: string; token: string; pack: Pack }, null>("tv:setPack"),

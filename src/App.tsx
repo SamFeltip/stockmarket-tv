@@ -10,6 +10,7 @@ import type { ReactNode } from "react";
 import { useMutation, useQuery, useConvexConnectionState } from "convex/react";
 import { ConvexError } from "convex/values";
 import { rounds, tv } from "./api";
+import { useTradeHistory } from "./website/use-trade-history";
 import type { Board } from "./api";
 import { Dashboard, Feed, JoinCard } from "./Dashboard";
 import { pendingLobbyToken, clearPendingLobby, readRecent, remember } from "./storage";
@@ -109,8 +110,8 @@ function LiveBoard({ entry, phoneUrl, onBack }: { entry: Recent; phoneUrl: strin
     const gameId = live?.game.id;
     const waiting = live?.game.status === "waiting";
     const cursor = useQuery(rounds.progress, gameId ? { gameId } : "skip");
-    const trades = useQuery(tv.trades, gameId && !waiting
-        ? { gameId, seatCount: live.players.length, start: live.game.tradeHistoryStart } : "skip");
+    const trades = useTradeHistory(tv.trades, gameId && !waiting
+        ? { gameId, seatCount: live.players.length, start: live.game.tradeHistoryStart } : undefined, live?.game.periodCount);
     const start = useMutation(tv.start);
     const setLength = useMutation(tv.setLength);
     const setPack = useMutation(tv.setPack);
