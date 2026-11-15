@@ -10,5 +10,6 @@ export function stockLogo(key: number, path?: string) {
     return asset(path ?? `/static/imgs/stocks/${logos[key] ?? "logo.svg"}`);
 }
 export function portrait(path?: string) {
+    if (path === "/static/imgs/joseph.jpg") return asset("/static/imgs/5profile.png");
     return asset(path || "/static/imgs/icons/Stock.svg");
 }
