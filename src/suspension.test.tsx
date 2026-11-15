@@ -31,11 +31,21 @@ it("shows the current actor, portfolios and a spectator override on the TV after
     expect(pendingSuspensions(1,board.players.slice(2),board.insights)).toEqual([]);
     const html = renderToStaticMarkup(<ConvexProvider client={client}><RoundPresentation snapshot={snapshot}
         canAdvance onNext={()=>undefined} onBack={()=>undefined} busy={false} error=""/></ConvexProvider>);
+    expect(html).toContain("Share Suspended (1/2)");
     expect(html).toContain("Alex is deciding which stock valuation to suspend");
     expect(html).toContain("Player portfolios");
     expect(html).toContain(">Skip</button>");
     expect(html).not.toContain(">Next Period");
     expect(html).not.toContain('type="radio"');
+});
+
+it("counts spent cards when showing progress through Share Suspended decisions", () => {
+    const board = websiteBoard(snapshot);
+    const insights = board.insights.map((card) => card._id === "card-1" ? { ...card, used: true, resolved: true } : card);
+    const [card] = pendingSuspensions(1, board.players, insights);
+
+    expect(renderToStaticMarkup(<ShareSuspended board={{ ...board, insights }} card={card} spectator/>))
+        .toContain("Share Suspended (2/2)");
 });
 
 it("keeps suspension previews compatible with older TV WebViews", () => {
