@@ -28,7 +28,7 @@ The layout scales proportionally at 1920×1080 and 3840×2160, with vector chart
 - Create a lobby using only the remote: choose 6–10 periods, press Create, and receive a random lobby code and QR code.
 - Scan the TV QR code with a phone to open the existing phone app. Sign-in and sign-up preserve the destination game.
 - The first phone to join becomes the host. The TV never takes a seat, has cash, or receives cards.
-- Start from the creating TV when at least four players have joined, or use the phone host's controls. The existing backend supports four to six players.
+- Start from the creating TV or use the phone host's controls once at least two player seats are filled. Games support up to six players, including NPCs.
 - Show all six market prices and all player portfolios simultaneously: cash, shares in each company, total wealth, ranking, current investor and period.
 - Show recorded price trends, price changes since the start of the game, shares held, aggregate wealth, money invested, the latest purchase and recent public trades.
 - Show final standings and revisit past games using their codes or the twelve recent games saved on this TV. Historical charts use recorded prices; missing history is never fabricated.

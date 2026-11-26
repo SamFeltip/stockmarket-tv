@@ -53,7 +53,7 @@ Use D-pad and Select for every on-screen control, including reveal skip/next but
 
 - Open the app from the installed apps list and create a lobby or enter a code.
 - Scan the QR on a phone, join the same lobby and see players update on the TV.
-- Start with four players, navigate the board/feed and progress through reveals and period summaries. Hold-stock choices happen on phones.
+- Start with two players, navigate the board and feed, and progress through reveals and period summaries. Hold-stock choices happen on phones.
 - Use Back to return, Home to leave, and reopen the app with recent games and TV controls preserved.
 - Recover after losing and restoring internet access, with readable text and visible focus at the Stick's display resolution.
 

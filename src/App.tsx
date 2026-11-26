@@ -2,6 +2,7 @@ import { HomeStart } from "./website/HomeStart";
 import { GameLengthControl } from "./website/GameLengthControl";
 import { PackControl } from "./website/PackControl";
 import { gamePeriodCount, packDefaultPeriods, type Pack } from "./website/packs";
+import { maximumPlayers, minimumPlayers } from "./website/rules";
 import { SpectatorHeader } from "./website/SpectatorHeader";
 import "./website/spectator.css";
 import { RightsIssueScreen } from "./RightsIssueScreen";
@@ -74,8 +75,8 @@ function DashboardScreen({ board, phoneUrl, token, onStart, onSetLength, onPack,
                 </div>
                 {error ? <p className="error" role="alert">{error}</p> : null}
                 <div className="lobby-actions"><button className="btn btn-secondary" onClick={onBack}>Back</button>
-                    {token ? <button className="btn btn-primary" disabled={busy || board.players.length < 4} onClick={onStart}>Launch Game</button> : null}</div>
-                <p className="lobby-hint">{token ? "Minimum 4 players required" : "The host can launch the game on their phone."}</p>
+                    {token ? <button className="btn btn-primary" disabled={busy || board.players.length < minimumPlayers} onClick={onStart}>Launch Game</button> : null}</div>
+                <p className="lobby-hint">{token ? `Minimum ${minimumPlayers} players required` : "The host can launch the game on their phone."}</p>
             </section>
             <div className="lobby-join"><JoinCard code={game.code} phoneUrl={phoneUrl} waiting/>
                 <p>Join on your phone. The first player to join is the host.</p></div>
@@ -187,7 +188,7 @@ export function App({ phoneUrl }: { phoneUrl: string }) {
                     {error ? <p className="error text-center" role="alert">{error}</p> : null}
                     {recent.length ? <section className="recents"><h3>Recent games</h3><div>{recent.map((item) => <button className="btn bg-dark" key={item.code} disabled={busy} onClick={() => open(item)}>{item.code.toUpperCase()}</button>)}</div></section> : null}
                     <p className="home-hint">Create a game with your remote, then scan the QR code to join on your phone.</p>
-                    <div className="home-information"><p>4–6 players · Phones and internet required · Fictional money</p></div>
+                    <div className="home-information"><p>{minimumPlayers}–{maximumPlayers} players · Phones and internet required · Fictional money</p></div>
                 </>}
             </div><footer><span>Stockmarket! · TV</span>{mode === "home" && <button className="btn btn-secondary" onClick={() => setMode("privacy")}>Privacy &amp; support</button>}</footer>
         </main>}</Boundary>

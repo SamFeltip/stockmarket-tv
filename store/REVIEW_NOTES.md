@@ -12,7 +12,7 @@ Select **Privacy & support** for the full policy and support email. Focus the po
 
 1. On the TV choose 6 periods and select Create game. A QR code and lobby code appear.
 2. Scan the QR code on a phone, or open the displayed game URL in a phone browser. Sign in to a player account. The TV itself has no account or login.
-3. Join enough players to fill at least four seats. The phone host can add AI players through the companion website; human participants use their phones to make trading decisions. The game supports four to six seats in total.
+3. Fill at least two seats and up to six. The phone host can add AI players through the companion website. Human participants use their phones to make trading decisions.
 4. Launch the game from the creating TV. Trading and private insights stay on phones. The TV shows public market data and action animations.
 5. At market close, advance the public reveals using the TV remote. Resolve any pending hold-stock decisions on the relevant player's phone.
 6. The creating TV selects Next Period or Finish Game after the summary. Final results show rankings, portfolios and price histories.
