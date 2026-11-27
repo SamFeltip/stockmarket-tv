@@ -1,7 +1,8 @@
-import { nextTradingSuspensions, tradingPrices } from "./suspensions";
+import { cashStockKey } from "./chance-cards";
+import { nextTradingSuspensions, tradingPrices, tradingQuote } from "./suspensions";
 import { portfolioWorth, roundCash, roundPrices, roundPriceSteps } from "./settlement";
 import { revealGroups } from "./reveals";
-import type { Board, Insight } from "./types";
+import type { Board, Insight, Stock } from "./types";
 
 export function previewRound<T extends Board>(board: T, insights: Insight[], revealedStockKeys: number[],
     chartInsights = insights): T
@@ -16,7 +17,7 @@ export function previewRound<T extends Board>(board: T, insights: Insight[], rev
 
         return { ...player, cash, netWorth: portfolioWorth({ ...player, cash }, quotes) };
     });
-    const ranked = players.slice().sort((a, b) => b.netWorth - a.netWorth);
+    const ranked = [...players].sort((a, b) => b.netWorth - a.netWorth);
     const history = board.game.priceHistory ?? [{ period: board.game.currentPeriod, prices: board.game.prices }];
 
     return { ...board,
@@ -61,4 +62,26 @@ export function roundProgress<T extends Board>(board: T, step: number, index: nu
             groups.slice(0, step + 1).map((stock) => stock.key), chartInsights),
         wealth: previewRound(board, board.insights.filter((insight) => completed.has(insight.stockKey)), completedKeys),
     };
+}
+
+export function roundRevealChanges(before: Board, after: Board, stock: Stock)
+{
+    if (stock.key === cashStockKey)
+    {
+        const otherInsights = before.insights.filter((insight) => insight.stockKey !== cashStockKey);
+        const startingCash = new Map(before.players.map((player) =>
+            [player._id, roundCash(player, otherInsights, before.stocks)]));
+
+        return new Map(after.players.map((player) =>
+            [player._id, player.cash - (startingCash.get(player._id) ?? player.cash)]));
+    }
+
+    return new Map(after.players.map((player) =>
+    {
+        const shares = player.holdings.find((holding) => holding.stockKey === stock.key)?.quantity ?? 0;
+        const opening = tradingQuote(before.game, stock.key, player._id) ?? 0;
+        const closing = tradingQuote(after.game, stock.key, player._id) ?? opening;
+
+        return [player._id, Math.round(shares * (closing - opening) * 100) / 100];
+    }));
 }
