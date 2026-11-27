@@ -4,13 +4,13 @@
     "RoundReveal.tsx": "3177bfbbee9e2ca1f55be79075efef4b0f06d5e55ddb8abab06a6de9466fc43b",
     "RoundOverview.tsx": "d1cdf37b3c53c4c9fd5d16ba6d66826ad7592420ea68641b9d361a19dccc4a47",
     "RoundWealth.tsx": "348357b7b1a3880b2c75b216cf813997742febb70dd5d7f537a0b19050a89a48",
-    "StockPriceChart.tsx": "b0104c437c3af231b6b7f66fa2b54c167392795f84d633d7fdb1096508a39b66",
+    "StockPriceChart.tsx": "fbdd1a19247371638d347279df8e4b431342d58335fe1673cf0354927ca092f5",
     "price-history.ts": "5e86147313cb7322e2ac4c3b8ec4a21397a7e60471196ba85dddf232c069f3d9",
     "reveals.ts": "c10f36210ba4a65d19cb48650c93f649ef631341eca82325546a6e84e7e293aa",
     "round-preview.ts": "18f2d11f02ac409a2061147d9fc6c43ffd3fcb5826ae82dce119ab12c74dbbe0",
     "FeedMessage.tsx": "fd40fcaef0850fab0313c1abeb722b4314b456b236cef04cf72486dc36ba9dab",
-    "GameResults.tsx": "627099626b2be45268c106cff0910d990962366313a54c6f4a73a7c056b3a448",
-    "StockHistoryStrip.tsx": "bc2e858ba897658d04d858f6c14d7db3ecb5b275bee38a7e26aaf328f89a3aee",
+    "GameResults.tsx": "0c6931e7c69f6e235e443c213efe0914d534d2268a7d8ecfd393d77d36ef8af8",
+    "StockHistoryStrip.tsx": "a3c3edb020ad64ffbe171c84d47e0128cbded30d1b6057b05618e247eaa7855a",
     "stock-history.ts": "03ee680b75cecfb75203507753f3c5b6bf3a8ee838115b2709b8a0ffe26b2ecd",
     "use-marquee.ts": "0554f35ad140d3bd0f5f449b88ccc7654f684b16ce3bcfa94adc2a97aa0e634d",
     "bootstrap.ts": "79e5c899d0f76ab4e458ee2dfbd6a64e492094f2194290a1dcb96b26fad496aa",
@@ -48,9 +48,11 @@
     "use-round-reveal.ts": "d659514e3d123b64cd66629c76a260146c2429a49f8c3e5905c49f9966b3781b",
     "use-wide-round-overview.ts": "a77ad7f50a636bce5560accacb8f494d9c6cc8bbdb605a24ea3d560eb1965a21",
     "SpectatorRoundPresentation.tsx": "7083ecbf197a37a5762ff47bc8fe025b336485bd189e7e8bed9c6841666eaa48",
-    "PortfolioHistoryChart.tsx": "259a28c6adb87c9eaf60208965720cfd28d629ced78d01f9acd2b98e2553f1c0",
+    "PortfolioHistoryChart.tsx": "9f32babd544939b78ee2b42d4aad0f77ce712056530dd6c24283cee89148a56c",
     "PeriodBands.tsx": "230fcf4586138748caade28082bfd6385d377b1dea616faf4658d242f3b26052",
-    "portfolio-history.ts": "c2f9e12da2bb82a820c49f16cb2b72f3f9afd70c64344327c86da463e337d286",
-    "PortfolioRoundTable.tsx": "430528134fa8d75ccce0a3926f08522db982908d726ce68f15cd1b3df42346a6"
+    "portfolio-history.ts": "dd2ad94944bda9c467ede4289ab7e2f7ef627106a21287472c3ef8ab4ceb55f7",
+    "PortfolioRoundTable.tsx": "430528134fa8d75ccce0a3926f08522db982908d726ce68f15cd1b3df42346a6",
+    "PortfolioActivityTooltip.tsx": "fc78aceeea75f196af6e379e0710852628dff006385f22146173a03a8790e2ba",
+    "chart-tooltip.ts": "6efb6dce9a0cd72d69d734f00965a41b1ab942698e136d944ce9d6c10d4eb742"
   }
 }
