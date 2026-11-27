@@ -9,7 +9,7 @@
     "reveals.ts": "c10f36210ba4a65d19cb48650c93f649ef631341eca82325546a6e84e7e293aa",
     "round-preview.ts": "4a1d531d81097598b8c33769b29eb73e7837d8fdd3b68c055cef0cd78c27b5e0",
     "FeedMessage.tsx": "fd40fcaef0850fab0313c1abeb722b4314b456b236cef04cf72486dc36ba9dab",
-    "GameResults.tsx": "0c6931e7c69f6e235e443c213efe0914d534d2268a7d8ecfd393d77d36ef8af8",
+    "GameResults.tsx": "545dc4da606fedd19b527bd6fd76c564f9b45b6bbfaecdd6c30877384e8cafae",
     "StockHistoryStrip.tsx": "a3c3edb020ad64ffbe171c84d47e0128cbded30d1b6057b05618e247eaa7855a",
     "stock-history.ts": "03ee680b75cecfb75203507753f3c5b6bf3a8ee838115b2709b8a0ffe26b2ecd",
     "use-marquee.ts": "0554f35ad140d3bd0f5f449b88ccc7654f684b16ce3bcfa94adc2a97aa0e634d",
@@ -48,11 +48,12 @@
     "use-round-reveal.ts": "d659514e3d123b64cd66629c76a260146c2429a49f8c3e5905c49f9966b3781b",
     "use-wide-round-overview.ts": "a77ad7f50a636bce5560accacb8f494d9c6cc8bbdb605a24ea3d560eb1965a21",
     "SpectatorRoundPresentation.tsx": "ad4c3da47b7a0d441c78f26f2338f2df57dde1564280ccfdae43092deaa8dcce",
-    "PortfolioHistoryChart.tsx": "9f32babd544939b78ee2b42d4aad0f77ce712056530dd6c24283cee89148a56c",
+    "PortfolioHistoryChart.tsx": "a35ff5179f964e76694a714328b565870aab99e632de11a236b2f80e697e020f",
     "PeriodBands.tsx": "230fcf4586138748caade28082bfd6385d377b1dea616faf4658d242f3b26052",
-    "portfolio-history.ts": "dd2ad94944bda9c467ede4289ab7e2f7ef627106a21287472c3ef8ab4ceb55f7",
+    "portfolio-history.ts": "0e0e7028bb90c01b57c6e4d2c24d527f5213014ac8bab75bdb915ea9d66232a3",
     "PortfolioRoundTable.tsx": "430528134fa8d75ccce0a3926f08522db982908d726ce68f15cd1b3df42346a6",
-    "PortfolioActivityTooltip.tsx": "fc78aceeea75f196af6e379e0710852628dff006385f22146173a03a8790e2ba",
-    "chart-tooltip.ts": "6efb6dce9a0cd72d69d734f00965a41b1ab942698e136d944ce9d6c10d4eb742"
+    "PortfolioActivityTooltip.tsx": "2296cad4fd0934c81c71dd4819b14a8340a180ba73832bde16cd3d6d0f98c13d",
+    "chart-tooltip.ts": "6efb6dce9a0cd72d69d734f00965a41b1ab942698e136d944ce9d6c10d4eb742",
+    "PortfolioAnnotations.tsx": "55931786fd3af3df7adf4482671746c14f3ea2b089330ad02e8a7804cdf35c49"
   }
 }
