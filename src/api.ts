@@ -1,5 +1,6 @@
 import type { ChartTrade } from "./website/price-history";
 import type { TradingSuspension } from "./website/suspensions";
+import type { ChanceKind } from "./website/chance-cards";
 import type { Pack } from "./website/packs";
 import type { RightsIssue } from "./website/rights-issue";
 import { makeFunctionReference } from "convex/server";
@@ -22,7 +23,9 @@ export type PublicReveal = {
 export type Board = {
     reveal?: PublicReveal | null;
     trades?: ChartTrade[];
-    portfolioHistory?: { round: number; netWorth: { playerId: string; value: number }[] }[];
+    portfolioHistory?: { round: number; netWorth: { playerId: string; value: number; before?: number; cashChange?: number }[] }[];
+    portfolioEvents?: { id: string; period: number; playerId: string; turn: number; before: number; after: number;
+        chanceKind?: ChanceKind; stockKey?: number; quantity?: number; message: string; cashBonus?: number }[];
     latestPurchase: { title: string; message: string } | null;
     game: { id?: string; tradeHistoryStart?: number; code: string; status: "waiting" | "playing" | "closed" | "special_insights" | "finished";
         pack?: Pack; tradingDates?: { from: string; to: string; boundaries?: string[]; dailyCloses?: string[][] };

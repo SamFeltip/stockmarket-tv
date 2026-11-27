@@ -31,6 +31,7 @@ export function resultsBoard(board: Board): WebsiteBoard {
             imagePath: stockLogo(stock.key, stock.imagePath), secondaryImagePath: stockLogo(stock.key, stock.secondaryImagePath ?? stock.imagePath) })),
         trades: board.trades?.map((trade) => ({ ...trade, imageRoot: portrait(trade.imageRoot) })),
         portfolioHistory: board.portfolioHistory,
+        portfolioEvents: board.portfolioEvents,
         insights: [], players: board.players.map(({ id, profileRoot, ...player }) => ({ ...player,
             _id: id, profileRoot: portrait(profileRoot), ranking: ranked.findIndex((item) => item.id === id) + 1 })),
         feed: board.feed,

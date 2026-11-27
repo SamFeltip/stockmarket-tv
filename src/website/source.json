@@ -48,8 +48,9 @@
     "use-round-reveal.ts": "d659514e3d123b64cd66629c76a260146c2429a49f8c3e5905c49f9966b3781b",
     "use-wide-round-overview.ts": "a77ad7f50a636bce5560accacb8f494d9c6cc8bbdb605a24ea3d560eb1965a21",
     "SpectatorRoundPresentation.tsx": "7083ecbf197a37a5762ff47bc8fe025b336485bd189e7e8bed9c6841666eaa48",
-    "PortfolioHistoryChart.tsx": "d7346ddc58f2f3e56cf07922cd7a5848824619647a170eb247edf04cf6491c40",
+    "PortfolioHistoryChart.tsx": "d2a29f9bc213029aba7c783555f208f56589ae03516c78f7aebb99db5bb42a2c",
     "PeriodBands.tsx": "230fcf4586138748caade28082bfd6385d377b1dea616faf4658d242f3b26052",
-    "portfolio-history.ts": "bfc37690f4afc5c7613723b219d4c4e0ff2ff016c249947ad78930490bb78d6a"
+    "portfolio-history.ts": "a3879f4aebfa64348f092659b788fe7d0f18475c0059e0e7b5d6d0cefdddb583",
+    "PortfolioRoundTable.tsx": "430528134fa8d75ccce0a3926f08522db982908d726ce68f15cd1b3df42346a6"
   }
 }
