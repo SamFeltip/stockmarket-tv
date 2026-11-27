@@ -6,6 +6,7 @@ export type Player = Omit<SpectatorBoard["players"][number], "id" | "profileRoot
 export type Board = {
     game: SpectatorBoard["game"] & { prices: PublicReveal["prices"]; suspended: number[]; targetedSuspensions?: PublicReveal["targetedSuspensions"]; suspensionPeriod?: number; revealProgress?: PublicReveal["revealProgress"]; priceHistory?: SpectatorBoard["history"] };
     trades?: PublicReveal["trades"];
+    portfolioHistory?: SpectatorBoard["portfolioHistory"];
     stocks: Stock[]; insights: Insight[]; players: Player[];
     feed: SpectatorBoard["feed"];
 };

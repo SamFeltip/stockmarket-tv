@@ -30,6 +30,7 @@ export function resultsBoard(board: Board): WebsiteBoard {
         stocks: board.stocks.map((stock) => ({ key: stock.key, name: stock.name, startingValue: stock.startingValue, display: true,
             imagePath: stockLogo(stock.key, stock.imagePath), secondaryImagePath: stockLogo(stock.key, stock.secondaryImagePath ?? stock.imagePath) })),
         trades: board.trades?.map((trade) => ({ ...trade, imageRoot: portrait(trade.imageRoot) })),
+        portfolioHistory: board.portfolioHistory,
         insights: [], players: board.players.map(({ id, profileRoot, ...player }) => ({ ...player,
             _id: id, profileRoot: portrait(profileRoot), ranking: ranked.findIndex((item) => item.id === id) + 1 })),
         feed: board.feed,

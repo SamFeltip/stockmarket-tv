@@ -20,8 +20,10 @@ describe("TV game over", () => {
                 .toContain("Sam wins!");
         } finally { unsupported.mockRestore(); }
     });
-    it("adapts final public rankings, holdings and prices to the original website components", () => {
-        const board = resultsBoard({ ...boardFixture, game: { ...boardFixture.game, status: "finished" } });
+    it("adapts final public rankings, net worth history and prices to the original website components", () => {
+        const portfolioHistory = [{ round: 1, netWorth: [{ playerId: boardFixture.players[0].id, value: 53_000 }] }];
+        const board = resultsBoard({ ...boardFixture, portfolioHistory, game: { ...boardFixture.game, status: "finished" } });
+        expect(board.portfolioHistory).toEqual(portfolioHistory);
         expect(board.insights).toEqual([]);
         expect(board.players.find(p=>p.name === "Sam")?.ranking).toBe(1);
         expect(board.game.prices).toHaveLength(6);
@@ -32,7 +34,8 @@ describe("TV game over", () => {
         expect(html).toContain("Sam wins!");
         expect(html).toContain("Final rankings");
         expect(html).toContain("Final stock price histories");
-        expect(html).toContain("Sam&#x27;s portfolio");
+        expect(html).toContain("Net worth over time");
+        expect(html).toContain("Player net worth by round");
         expect(html).not.toContain("Continue to game");
         expect(html).not.toContain("End of round");
     });

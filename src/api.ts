@@ -22,6 +22,7 @@ export type PublicReveal = {
 export type Board = {
     reveal?: PublicReveal | null;
     trades?: ChartTrade[];
+    portfolioHistory?: { round: number; netWorth: { playerId: string; value: number }[] }[];
     latestPurchase: { title: string; message: string } | null;
     game: { id?: string; tradeHistoryStart?: number; code: string; status: "waiting" | "playing" | "closed" | "special_insights" | "finished";
         pack?: Pack; tradingDates?: { from: string; to: string; boundaries?: string[]; dailyCloses?: string[][] };
