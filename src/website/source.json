@@ -54,6 +54,7 @@
     "PortfolioRoundTable.tsx": "430528134fa8d75ccce0a3926f08522db982908d726ce68f15cd1b3df42346a6",
     "PortfolioActivityTooltip.tsx": "2296cad4fd0934c81c71dd4819b14a8340a180ba73832bde16cd3d6d0f98c13d",
     "chart-tooltip.ts": "6efb6dce9a0cd72d69d734f00965a41b1ab942698e136d944ce9d6c10d4eb742",
-    "PortfolioAnnotations.tsx": "55931786fd3af3df7adf4482671746c14f3ea2b089330ad02e8a7804cdf35c49"
+    "PortfolioAnnotations.tsx": "55931786fd3af3df7adf4482671746c14f3ea2b089330ad02e8a7804cdf35c49",
+    "use-trade-history.ts": "84544a6da3103a94495f8a1c91465ac16181496895d2854882c8af802a304734"
   }
 }

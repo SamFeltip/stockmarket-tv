@@ -108,18 +108,17 @@ export function GameScreen(props: Parameters<typeof DashboardScreen>[0]) {
 
 function LiveBoard({ entry, phoneUrl, onBack }: { entry: Recent; phoneUrl: string; onBack: () => void }) {
     const live = useQuery(tv.board, { code: entry.code, separateSubscriptions: true });
-    const gameId = live?.game.id;
-    const waiting = live?.game.status === "waiting";
+    const gameId = live?.game.status !== "waiting" && !live?.historyIncludesTrades ? live?.game.id : undefined;
     const cursor = useQuery(rounds.progress, gameId ? { gameId } : "skip");
-    const trades = useTradeHistory(tv.trades, gameId && !waiting
-        ? { gameId, seatCount: live.players.length, start: live.game.tradeHistoryStart } : undefined, live?.game.periodCount);
+    const trades = useTradeHistory(tv.trades, gameId && live
+        ? { gameId, seatCount: live.players.length, start: live.game.tradeHistoryStart } : undefined, live?.game.currentPeriod);
     const start = useMutation(tv.start);
     const setLength = useMutation(tv.setLength);
     const setPack = useMutation(tv.setPack);
     const next = useMutation(tv.next);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState("");
-    const loading = gameId && (cursor === undefined || (!waiting && trades === undefined));
+    const loading = gameId && (cursor === undefined || trades === undefined);
     if (live === undefined || loading) return <main className="center"><h1>Loading game…</h1><button onClick={onBack}>← Home</button></main>;
     if (live === null) return <main className="center"><h1>Game not found</h1><p>Check the lobby code. This game may have been removed.</p><button onClick={onBack}>← Home</button></main>;
     const reveal = live.reveal ? { ...live.reveal,

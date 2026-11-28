@@ -27,6 +27,7 @@ export type Board = {
         stockQuotes?: { stockKey: number; before: number; after: number }[] }[] }[];
     portfolioEvents?: { id: string; period: number; playerId: string; turn: number; before: number; after: number;
         chanceKind?: ChanceKind; stockKey?: number; quantity?: number; message: string; cashBonus?: number }[];
+    historyIncludesTrades?: true;
     latestPurchase: { title: string; message: string } | null;
     game: { id?: string; tradeHistoryStart?: number; code: string; status: "waiting" | "playing" | "closed" | "special_insights" | "finished";
         pack?: Pack; tradingDates?: { from: string; to: string; boundaries?: string[]; dailyCloses?: string[][] };
