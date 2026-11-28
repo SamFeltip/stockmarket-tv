@@ -36,7 +36,7 @@ export function useRemote(onBack: () => void, screen: string) {
         document.documentElement.dataset.tvScreen = screen;
         const selector = "button:not(:disabled), input:not(:disabled), [tabindex='0']";
         const visible = () => [...(document.querySelector("dialog[open]") ?? document).querySelectorAll<HTMLElement>(selector)]
-            .filter((el) => el.getBoundingClientRect().width > 0 && !el.closest("[inert]"));
+            .filter((el) => el.getBoundingClientRect().width > 0 && !el.closest("[inert], .history-group[aria-hidden='true']"));
         const focus = () => {
             if (!visible().includes(document.activeElement as HTMLElement)) visible()[0]?.focus();
         };
@@ -62,7 +62,7 @@ export function useRemote(onBack: () => void, screen: string) {
                 }
             }
             const history = document.activeElement?.closest<HTMLElement>(".history-viewport");
-            if (history && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
+            if (history && !history.closest(".stock-history-strip") && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
                 event.preventDefault();
                 history.scrollBy({ left: history.clientWidth * (event.key === "ArrowRight" ? .4 : -.4) });
                 return;

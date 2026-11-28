@@ -34,7 +34,7 @@ describe("TV game over", () => {
         expect(html).toContain("Sam wins!");
         expect(html).toContain("Final rankings");
         expect(html).toContain("Final stock price histories");
-        expect(html).toContain("Net worth over time");
+        expect(html).not.toContain("Net worth over time");
         expect(html).toContain("Player net worth by round");
         expect(html).not.toContain("Continue to game");
         expect(html).not.toContain("End of round");
