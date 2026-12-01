@@ -1,25 +1,15 @@
 import { cashStock, chanceCards } from "./chance-cards";
 import { rulesForPack } from "./packs";
 import { lastItem } from "./rules";
+import { portfolioReveals, type PortfolioPoint, type Worth } from "./portfolio-reveals";
 import { money } from "./shared";
 import type { Board, Player } from "./types";
-import type { ChartTrade } from "./price-history";
+import { chartRoundCount, type ChartTrade } from "./price-history";
+
+export type { PortfolioPoint } from "./portfolio-reveals";
 
 type Event = NonNullable<Board["portfolioEvents"]>[number];
-type Worth = Record<string, number | undefined>;
 type Side = "buy" | "sell" | "card";
-
-interface StockWorthChange {
-    stock: Board["stocks"][number];
-    change: number;
-    quote?: { before: number; after: number };
-}
-
-export interface PortfolioPoint {
-    round: number;
-    worth: Worth;
-    stockMoves?: Record<string, StockWorthChange>;
-}
 
 export interface PortfolioMarker {
     id: string;
@@ -39,7 +29,7 @@ export const netWorthLabel = (value: number) => `£${money(value)}`;
 
 export const changeLabel = (value: number) => `${value < 0 ? "−" : "+"}${netWorthLabel(Math.abs(value))}`;
 
-// Trading occupies the first part of each period, with one slot per company reveal and cash last.
+// Trading occupies the first part of each period, with each company's cards sharing a slot and cash last.
 const revealStart = 0.6;
 const cardNames = new Map(chanceCards.map(({ kind, name }) => [kind, name]));
 const tradeKey = (id: string, period: number, stockKey?: number, quantity?: number) =>
@@ -80,12 +70,13 @@ function eventMarker(event: Event, position: number, playerCount: number, stock?
 
 export function portfolioHistory(board: Board)
 {
+    const finished = board.game.status === "finished";
     const lastRound = board.game.currentPeriod + 1;
     const { openingCash } = rulesForPack(board.game.pack);
     const snapshots = new Map(board.portfolioHistory?.map(({ round, netWorth }) =>
         [round, new Map(netWorth.map((entry) => [String(entry.playerId), entry]))]));
     const stocks = new Map(board.stocks.map((stock) => [stock.key, stock]));
-    const visibleStocks = board.stocks.filter((stock) => stock.display);
+    const reveals = portfolioReveals(board, tradePlayerId, revealStart);
     const players = new Set(board.players.map(({ _id }) => _id));
     const eventsByPeriod = new Map<number, Event[]>();
     const recordedTrades = new Map<string, number>();
@@ -142,35 +133,31 @@ export function portfolioHistory(board: Board)
             markers.push(eventMarker(event, position, board.players.length, stock));
         }
 
+        if (!finished && round === lastRound)
+        {
+            const turn = board.game.turn ?? 0;
+            const progress = revealStart * turn / (board.players.length * 3 + 2);
+            const latest = lastItem(rows);
+            const position = Math.max(period + progress, latest?.round ?? period);
+            const worth = Object.fromEntries(board.players.map(({ _id, netWorth }) => [_id, netWorth]));
+            if (latest?.round === position)
+            {
+                latest.worth = worth;
+            }
+            else
+            {
+                rows.push({ round: position, worth });
+            }
+
+            break;
+        }
+
         if (Object.values(beforeSettlement).some((value) => value !== undefined))
         {
             rows.push({ round: period + revealStart, worth: beforeSettlement });
         }
 
-        const stageLengths = Array.from(snapshot?.values() ?? [], ({ stockValues }) => stockValues?.length ?? 0);
-        const stageCount = Math.max(0, ...stageLengths);
-        for (let stage = 0; stage < stageCount; stage++)
-        {
-            const position = period + revealStart + (1 - revealStart) * (stage + 1) / (stageCount + 1);
-            const worth = Object.fromEntries(board.players.map(({ _id }) =>
-                [_id, snapshot?.get(_id)?.stockValues?.[stage]]));
-
-            const stockMoves: Record<string, StockWorthChange> = {};
-            for (const [playerId, entry] of snapshot ?? [])
-            {
-                const previous = stage === 0 ? entry.before : entry.stockValues?.[stage - 1];
-                const current = worth[playerId];
-                const quote = entry.stockQuotes?.[stage];
-                const stock = quote ? stocks.get(quote.stockKey)
-                    : (stageCount === visibleStocks.length ? visibleStocks[stage] : undefined);
-                if (stock && previous !== undefined && current !== undefined && previous !== current)
-                {
-                    stockMoves[playerId] = { stock, change: current - previous, quote };
-                }
-            }
-
-            rows.push({ round: position, worth, stockMoves });
-        }
+        rows.push(...reveals(round, snapshot));
 
         const worth = Object.fromEntries(board.players.map(({ _id, netWorth }) =>
             [_id, round === lastRound ? netWorth : snapshot?.get(_id)?.value]));
@@ -211,7 +198,10 @@ export function portfolioHistory(board: Board)
         }
 
         const round = trade.period + 1;
-        const position = trade.period + revealStart * (trade.bargainRound ?? 2) / 4;
+        const position = Math.min(
+            trade.period + revealStart * (trade.bargainRound ?? 2) / 4,
+            lastItem(rows)?.round ?? 0,
+        );
         const rightIndex = rows.findIndex((point) => point.round >= position);
         const left = rows[rightIndex - 1];
         const right = rows[rightIndex];
@@ -232,7 +222,7 @@ export function portfolioHistory(board: Board)
     }
 
     return {
-        rows, boundaries, lastRound, markers,
+        rows, boundaries, axisRounds: finished ? lastRound : chartRoundCount(board.game), markers,
         complete: boundaries.every(({ worth }) => board.players.every((player) => worth[player._id] !== undefined)),
     };
 }

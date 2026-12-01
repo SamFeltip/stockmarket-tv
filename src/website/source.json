@@ -50,11 +50,12 @@
     "SpectatorRoundPresentation.tsx": "ad4c3da47b7a0d441c78f26f2338f2df57dde1564280ccfdae43092deaa8dcce",
     "PortfolioHistoryChart.tsx": "ec3eac7928680f173ed95ea11e2001b85f3db1a2f47ba07145900ddc9f5463b0",
     "PeriodBands.tsx": "230fcf4586138748caade28082bfd6385d377b1dea616faf4658d242f3b26052",
-    "portfolio-history.ts": "59485a955a96c8c51f6ae70707dae4085b6b9c75a9cfb3fc60adfeada9f993d1",
+    "portfolio-history.ts": "48400f6bb1c6e6f1c7cc1329c63727dbea76c19b3aa96e315736fe4acdd0072b",
     "PortfolioRoundTable.tsx": "430528134fa8d75ccce0a3926f08522db982908d726ce68f15cd1b3df42346a6",
     "PortfolioActivityTooltip.tsx": "2296cad4fd0934c81c71dd4819b14a8340a180ba73832bde16cd3d6d0f98c13d",
     "chart-tooltip.ts": "6efb6dce9a0cd72d69d734f00965a41b1ab942698e136d944ce9d6c10d4eb742",
     "PortfolioAnnotations.tsx": "e2f7ab985bba99111b730fe4b8a4747b31732750892b014e109e246448017713",
-    "use-trade-history.ts": "84544a6da3103a94495f8a1c91465ac16181496895d2854882c8af802a304734"
+    "use-trade-history.ts": "84544a6da3103a94495f8a1c91465ac16181496895d2854882c8af802a304734",
+    "portfolio-reveals.ts": "9a65cc1bf45d44e84541b7a9a8397e90081efee263c35b923e95b1f543a7f6cd"
   }
 }
