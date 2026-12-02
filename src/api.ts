@@ -24,7 +24,7 @@ export type Board = {
     reveal?: PublicReveal | null;
     trades?: ChartTrade[];
     portfolioHistory?: { round: number; netWorth: { playerId: string; value: number; before?: number; cashChange?: number; stockValues?: number[];
-        stockQuotes?: { stockKey: number; before: number; after: number }[] }[] }[];
+        stockQuotes?: { stockKey: number; before: number; after: number; quantity?: number; frozen?: boolean }[] }[] }[];
     portfolioEvents?: { id: string; period: number; playerId: string; turn: number; before: number; after: number;
         chanceKind?: ChanceKind; stockKey?: number; quantity?: number; message: string; cashBonus?: number }[];
     historyIncludesTrades?: true;

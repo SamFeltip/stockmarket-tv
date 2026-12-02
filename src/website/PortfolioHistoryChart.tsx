@@ -21,7 +21,7 @@ export function PortfolioHistoryChart({ board, players, selectedId, onSelectPlay
     const showPlayerNames = useMediaQuery("(min-width: 700px)");
     const margin = showPlayerNames ? wideMargin : narrowMargin;
     const history = useMemo(() => portfolioHistory(board), [board]);
-    const { rows, boundaries, lastRound, complete } = history;
+    const { rows, boundaries, axisRounds: lastRound, complete } = history;
     const [{ width, height }, setChartSize] = useState({ width: 0, height: 0 });
     const yPadding = Math.min(24, height / 10);
     const [activity, setTooltip] = useState<PortfolioActivity | null>(null);
