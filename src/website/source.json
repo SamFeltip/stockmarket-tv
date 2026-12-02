@@ -9,8 +9,8 @@
     "reveals.ts": "c10f36210ba4a65d19cb48650c93f649ef631341eca82325546a6e84e7e293aa",
     "round-preview.ts": "4a1d531d81097598b8c33769b29eb73e7837d8fdd3b68c055cef0cd78c27b5e0",
     "FeedMessage.tsx": "fd40fcaef0850fab0313c1abeb722b4314b456b236cef04cf72486dc36ba9dab",
-    "GameResults.tsx": "255bec4a7d07f92e75bfa57256d3c1ef3bd6c938fee9c1ad9bf6c6b99d55ccf7",
-    "StockHistoryStrip.tsx": "f646183d45514c182a4e73a988bc79aed112b86237a4796b4bee494985de0a31",
+    "GameResults.tsx": "2c86ba374dbe8f40bef73459debe84654363e070755206f91f935106eb5ed280",
+    "StockHistoryStrip.tsx": "4d12df862df2a7a691e7aa1f74583aa3c8e0c9e29b55ea04fb1704e2c2194add",
     "stock-history.ts": "03ee680b75cecfb75203507753f3c5b6bf3a8ee838115b2709b8a0ffe26b2ecd",
     "use-marquee.ts": "8cbab6a956b834fee553213d7aa23cb6ddf700fa5ec7dd334bc302d4eeac2d16",
     "bootstrap.ts": "79e5c899d0f76ab4e458ee2dfbd6a64e492094f2194290a1dcb96b26fad496aa",
@@ -56,6 +56,7 @@
     "chart-tooltip.ts": "6efb6dce9a0cd72d69d734f00965a41b1ab942698e136d944ce9d6c10d4eb742",
     "PortfolioAnnotations.tsx": "e2f7ab985bba99111b730fe4b8a4747b31732750892b014e109e246448017713",
     "use-trade-history.ts": "84544a6da3103a94495f8a1c91465ac16181496895d2854882c8af802a304734",
-    "portfolio-reveals.ts": "5627e5bd42612888fe45355f437fb2c42bceb28073f14455cd5fc51fbfe9c001"
+    "portfolio-reveals.ts": "5627e5bd42612888fe45355f437fb2c42bceb28073f14455cd5fc51fbfe9c001",
+    "SignOutIcon.tsx": "8125032a4315dfebbd6c6a0c36958c993ca8b4cc0d2329e3ab2331623ae78d93"
   }
 }
