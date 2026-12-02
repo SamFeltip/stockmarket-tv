@@ -24,7 +24,10 @@ it("routes a live public Rights Issue through the connected game screen", async 
     const { ConvexProvider, ConvexReactClient } = await import("convex/react");
     const { GameScreen } = await import("./App");
     const actor = boardFixture.players[0].id;
-    const board = { ...boardFixture, game: { ...boardFixture.game, rightsIssue: {
+    const board = { ...boardFixture, players: boardFixture.players.map((player, index) => ({
+        ...player, roles: index === 0 ? [{ stockKey: 8, role: "chairman" as const }]
+            : index === 1 ? [{ stockKey: 8, role: "director" as const }] : [],
+    })), game: { ...boardFixture.game, rightsIssue: {
         insightId: "live-rights", stockKey: 8, actorPlayerId: actor,
         period: boardFixture.game.currentPeriod, turn: boardFixture.game.turn, index: 0,
         offers: [{ playerId: actor, held: 2000, maximum: 1000 }],
@@ -37,6 +40,8 @@ it("routes a live public Rights Issue through the connected game screen", async 
         </ConvexProvider>);
         expect(html).toContain("Trading paused during Rights Issue");
         expect(html).toContain("Player portfolios");
+        expect(html.match(/alt="Chairman of UB"/g)).toHaveLength(2);
+        expect(html.match(/alt="Director of UB"/g)).toHaveLength(2);
         expect(html).toContain(">Skip</button>");
         expect(html).not.toContain("trade-inputs");
     } finally { await client.close(); }
