@@ -19,8 +19,8 @@ export function PortfolioHistoryChart({ board, players, selectedId, onSelectPlay
 })
 {
     const showPlayerNames = useMediaQuery("(min-width: 700px)");
-    const shortLandscape = useMediaQuery("(orientation: landscape) and (min-width: 550px) and (max-height: 500px)");
-    const compact = board.game.status === "finished" && shortLandscape;
+    const shortViewport = useMediaQuery("(max-height: 500px)");
+    const compact = board.game.status === "finished" && shortViewport;
     const standardMargin = showPlayerNames ? wideMargin : narrowMargin;
     const margin = compact ? { ...standardMargin, top: 14, bottom: 0 } : standardMargin;
     const history = useMemo(() => portfolioHistory(board), [board]);
